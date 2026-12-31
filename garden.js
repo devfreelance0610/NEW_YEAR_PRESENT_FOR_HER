@@ -725,8 +725,7 @@
       }
 
       if (this.phase === 'portrait') {
-        if (this.img.complete-e){
-        this.drawPortrait();}
+        this.drawPortrait();
         if (this.heartAlpha > 0) this.drawHeart(this.heartAlpha);
       } else if (this.phase !== 'garden') {
         if (this.fadeOut < 1) this.drawParts(1 - this.fadeOut);
