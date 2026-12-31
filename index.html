@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy New Year, Sejal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg transform='translate(32 32)'%3E%3Cellipse cy='-14' rx='10' ry='15' fill='%23f28ea4'/%3E%3Cellipse cy='-14' rx='10' ry='15' transform='rotate(72)' fill='%23e8758f'/%3E%3Cellipse cy='-14' rx='10' ry='15' transform='rotate(144)' fill='%23f5a5b6'/%3E%3Cellipse cy='-14' rx='10' ry='15' transform='rotate(216)' fill='%23e8758f'/%3E%3Cellipse cy='-14' rx='10' ry='15' transform='rotate(288)' fill='%23f8bac6'/%3E%3Ccircle r='8' fill='%23f6ca6e'/%3E%3C/g%3E%3C/svg%3E" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0a0b0f" />
+  <meta name="description" content="A warm, blooming New Year surprise crafted especially for Sejal — filled with balloons, a heartfelt letter, a moonlit rose garden, butterflies, and portraits." />
+
+  <!-- Warm Botanical Heirloom Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="preload" as="image" href="assets/roses.webp" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="is-loading">
+  <div class="loader" id="loader" role="status"><span class="loader__dot" aria-hidden="true"></span><span class="visually-hidden">Loading</span></div>
+  <!-- Global Ambient Audio -->
+  <audio id="bg-music" src="assets/For_newyear.mp3" loop preload="auto"></audio>
+
+  <!-- Subtle Floating Music Pill -->
+  <button id="music-toggle" class="music-pill" type="button" aria-label="Toggle background music" aria-pressed="false" title="Play or pause song">
+    <span class="music-bars" aria-hidden="true">
+      <i></i><i></i><i></i><i></i>
+    </span>
+    <span id="music-label" class="music-label">Tap to play song</span>
+  </button>
+
+  <!-- Global Celebration Burst Canvas (for balloon pops, confetti & petals) -->
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient drifting petals canvas for intro / letter / bridge scenes -->
+  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- ================================================================
+       SCENE 1: First Balloon & Gift Box
+       ================================================================ -->
+  <main id="app-stage">
+    <section id="scene-intro" class="scene scene--active" aria-label="New Year Gift Entrance">
+      <div class="scene-intro__inner">
+        <header class="intro-header">
+          <p class="eyebrow-script">For Sejal · New Year 2027</p>
+          <h1 class="display-title">A little surprise is waiting</h1>
+        </header>
+
+        <div class="gift-stage" id="gift-stage-1">
+          <!-- Ground contact shadow -->
+          <div class="gift-shadow" id="gift-shadow-1" aria-hidden="true"></div>
+
+          <!-- Interactive Balloon + Ribbon + Gift Box Assembly -->
+          <div class="balloon-rig" id="balloon-rig-1">
+            <!-- Poppable Balloon Button -->
+            <button id="balloon-btn-1" class="balloon-btn" type="button" aria-label="Pop the balloon to open your New Year letter">
+              <svg class="balloon-svg" viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+                <defs>
+                  <radialGradient id="b1-grad" cx="34%" cy="28%" r="72%">
+                    <stop offset="0%" stop-color="#ffd5d8" />
+                    <stop offset="22%" stop-color="#f2899b" />
+                    <stop offset="58%" stop-color="#d44d69" />
+                    <stop offset="88%" stop-color="#a32b46" />
+                    <stop offset="100%" stop-color="#7c1d34" />
+                  </radialGradient>
+                  <radialGradient id="b1-rim" cx="76%" cy="74%" r="48%">
+                    <stop offset="0%" stop-color="#ffcfd1" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#ffcfd1" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="b1-gloss" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.82" />
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <!-- Subtle outer warmth -->
+                <ellipse cx="110" cy="112" rx="86" ry="96" fill="#d44d69" opacity="0.16" />
+                <!-- Main balloon body -->
+                <path d="M110 212 C110 212 192 170 192 106 C192 52 156 14 110 14 C64 14 28 52 28 106 C28 170 110 212 110 212 Z" fill="url(#b1-grad)" />
+                <path d="M110 212 C110 212 192 170 192 106 C192 52 156 14 110 14 C64 14 28 52 28 106 C28 170 110 212 110 212 Z" fill="url(#b1-rim)" />
+                <!-- Glossy specular reflections -->
+                <ellipse cx="74" cy="70" rx="18" ry="34" transform="rotate(24 74 70)" fill="url(#b1-gloss)" />
+                <circle cx="58" cy="108" r="6" fill="#ffffff" opacity="0.55" />
+                <!-- Delicate gold shimmer star -->
+                <path d="M150 56 L152.5 64 L160.5 66.5 L152.5 69 L150 77 L147.5 69 L139.5 66.5 L147.5 64 Z" fill="#fff2cf" opacity="0.72" />
+                <circle cx="164" cy="84" r="2.2" fill="#ffe7b3" opacity="0.7" />
+                <!-- Balloon knot -->
+                <path d="M103 211 L117 211 L113 221 Q110 225 107 221 Z" fill="#9a2540" />
+                <!-- Gold satin collar tie -->
+                <path d="M104 212 Q110 215 116 212" stroke="#f0c272" stroke-width="2.6" stroke-linecap="round" />
+              </svg>
+            </button>
+
+            <!-- Tying Silk String -->
+            <svg class="ribbon-string" id="ribbon-string-1" viewBox="0 0 80 120" fill="none" aria-hidden="true">
+              <path d="M40 0 C54 28 24 54 42 82 C52 98 44 110 40 120" stroke="#c98a4b" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M40 0 C54 28 24 54 42 82 C52 98 44 110 40 120" stroke="#f6d59a" stroke-width="1" stroke-linecap="round" opacity="0.85" />
+            </svg>
+
+            <!-- Tied Gift Box -->
+            <div class="gift-box gift-box--classic" id="gift-box-1" role="button" tabindex="0" aria-label="Gift box tied to balloon">
+              <div class="gift-inner-glow" aria-hidden="true"></div>
+              <div class="gift-lid" id="gift-lid-1">
+                <div class="gift-bow" aria-hidden="true">
+                  <span class="bow-loop bow-loop--left"></span>
+                  <span class="bow-loop bow-loop--right"></span>
+                  <span class="bow-tail bow-tail--left"></span>
+                  <span class="bow-tail bow-tail--right"></span>
+                  <span class="bow-knot"></span>
+                </div>
+                <div class="lid-band-h"></div>
+                <div class="lid-band-v"></div>
+              </div>
+              <div class="gift-body">
+                <div class="body-band-v"></div>
+                <div class="gift-tag">
+                  <span>For Sejal</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="tap-hint" id="tap-hint-1">
+          <span class="tap-hint__spark" aria-hidden="true">✦</span>
+          Pop the balloon to open your gift
+          <span class="tap-hint__spark" aria-hidden="true">✦</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 2: The Heartfelt New Year Letter
+         ================================================================ -->
+    <section id="scene-letter" class="scene scene--scrollable" aria-label="New Year Letter for Sejal" aria-hidden="true">
+      <div class="letter-container">
+        <canvas class="bouquet bouquet--tl" width="440" height="440" aria-hidden="true"></canvas>
+        <canvas class="bouquet bouquet--br" width="440" height="440" aria-hidden="true"></canvas>
+        <article class="letter-paper" id="letter-paper">
+          <!-- Burgundy Wax Seal -->
+          <div class="wax-seal" aria-hidden="true">
+            <div class="wax-seal__inner">
+              <span>2027</span>
+            </div>
+          </div>
+
+          <header class="letter-header">
+            <p class="letter-date">Goodbye 2026 · Hello 2027</p>
+            <h2 class="letter-salutation">Dear Sejal,</h2>
+            <div class="letter-rule" aria-hidden="true"></div>
+          </header>
+
+          <!-- Exact verbatim user message -->
+          <div class="letter-body" id="letter-body">
+            <p>Helloo ji a verry veryy happy new year to u jii..✨🫶🏻</p>
+            <p>Badi muskil se finally ek saal aaya jiske end par I am wishing you and you are actually seeing my message warna itne lambe time me se we rarely spent an year end without any fight..</p>
+            <p>Khair touch wood ji koi najar naa lage is friendship ko. 🧿🧿</p>
+            <p>Yes I know tumhe lag rha hoga kya banake bhej deta hai jab dekho ye sab.</p>
+            <p>It's just that mujhe acha lagta hai ji and nothing..</p>
+            <p>It feels good when I try to do something for you. Perfect nahi hota hoga lekin it drives me to do more for you and our friendship. </p>
+            <p>Thanksssss a lott for making me happpyyy and bring back my smile at the end of this year (2026). 🥹🫂</p>
+            <p>Thankks a lot for making this year unforgettable, Thankss for sharing everything which was haunting you. I know bahot kuch aapne nahi bhi bataya hoga and I really understand that too. But thanks ke mujhe is bharose laayak samjha aapne..🙇🏻</p>
+            <p>Thankss for being my listener and also Thankss for correcting me.</p>
+            <p>Thankss for staying with me and Thankss for being my friend again sbkuch bhulaake..🫂✨</p>
+            <p>I hope aapka agla saal bahot amazing ho. May it be filled with a lott of fun, adventures, travelling, nice food, a lot of growth and full of laughter.🤌🏻</p>
+            <p>Thankks a lot ji again.. and also sorry for anything I did this year which may have hurted you ji..🫂✨</p>
+          </div>
+
+          <div class="letter-footer">
+            <div class="letter-divider" aria-hidden="true">
+              <span></span>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3C13.5 7 17 8.5 21 10C17 11.5 13.5 13 12 17C10.5 13 7 11.5 3 10C7 8.5 10.5 7 12 3Z" fill="#d4808e" opacity="0.85" />
+                <circle cx="12" cy="10" r="2.1" fill="#f3c575" />
+              </svg>
+              <span></span>
+            </div>
+
+            <button id="next-after-letter-btn" class="cta-btn" type="button">
+              <span>Padh liya ji? Aage chalein?</span>
+              <svg class="cta-btn__butterfly" viewBox="0 0 32 28" fill="none" aria-hidden="true">
+                <path d="M16 14C12 6 3 2 2 10C1 16 9 18 16 14Z" fill="#ffd9df" opacity="0.95" />
+                <path d="M16 14C20 6 29 2 30 10C31 16 23 18 16 14Z" fill="#ffd9df" opacity="0.95" />
+                <path d="M16 15C11 16 6 22 9 25C12 27 16 21 16 15Z" fill="#f7b7c4" opacity="0.9" />
+                <path d="M16 15C21 16 26 22 23 25C20 27 16 21 16 15Z" fill="#f7b7c4" opacity="0.9" />
+                <ellipse cx="16" cy="14" rx="1.2" ry="6" fill="#6b1f32" />
+              </svg>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 3: Second Balloon & Floral Gift Box
+         ================================================================ -->
+    <section id="scene-bridge" class="scene" aria-label="Flower Surprise Entrance" aria-hidden="true">
+      <div class="scene-intro__inner">
+        <header class="intro-header">
+          <p class="eyebrow-script">One more thing...</p>
+          <h2 class="display-title display-title--bridge">As you said you like flowers a lot</h2>
+        </header>
+
+        <div class="gift-stage" id="gift-stage-2">
+          <div class="gift-shadow" id="gift-shadow-2" aria-hidden="true"></div>
+
+          <div class="balloon-rig balloon-rig--floral" id="balloon-rig-2">
+            <button id="balloon-btn-2" class="balloon-btn" type="button" aria-label="Pop the floral balloon to enter the flower garden">
+              <svg class="balloon-svg" viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+                <defs>
+                  <radialGradient id="b2-grad" cx="35%" cy="28%" r="74%">
+                    <stop offset="0%" stop-color="#fff8ef" />
+                    <stop offset="28%" stop-color="#ffd2be" />
+                    <stop offset="62%" stop-color="#ee947e" />
+                    <stop offset="90%" stop-color="#cf635e" />
+                    <stop offset="100%" stop-color="#a8434a" />
+                  </radialGradient>
+                  <radialGradient id="b2-rim" cx="76%" cy="76%" r="50%">
+                    <stop offset="0%" stop-color="#ffecc7" stop-opacity="0.5" />
+                    <stop offset="100%" stop-color="#ffecc7" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="b2-gloss" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88" />
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <ellipse cx="110" cy="112" rx="86" ry="96" fill="#ee947e" opacity="0.18" />
+                <path d="M110 212 C110 212 192 170 192 106 C192 52 156 14 110 14 C64 14 28 52 28 106 C28 170 110 212 110 212 Z" fill="url(#b2-grad)" />
+                <path d="M110 212 C110 212 192 170 192 106 C192 52 156 14 110 14 C64 14 28 52 28 106 C28 170 110 212 110 212 Z" fill="url(#b2-rim)" />
+                <!-- Delicate painted blossom motif on the balloon -->
+                <g opacity="0.6" transform="translate(136 118) rotate(-14)">
+                  <ellipse cx="0" cy="-12" rx="7" ry="11" fill="#fff4ea" />
+                  <ellipse cx="11" cy="-4" rx="7" ry="11" transform="rotate(72 11 -4)" fill="#fff4ea" />
+                  <ellipse cx="7" cy="9" rx="7" ry="11" transform="rotate(144 7 9)" fill="#fff4ea" />
+                  <ellipse cx="-7" cy="9" rx="7" ry="11" transform="rotate(216 -7 9)" fill="#fff4ea" />
+                  <ellipse cx="-11" cy="-4" rx="7" ry="11" transform="rotate(288 -11 -4)" fill="#fff4ea" />
+                  <circle cx="0" cy="0" r="4.5" fill="#f3be61" />
+                </g>
+                <g opacity="0.5" transform="translate(116 154) scale(0.62) rotate(18)">
+                  <ellipse cx="0" cy="-12" rx="7" ry="11" fill="#fff4ea" />
+                  <ellipse cx="11" cy="-4" rx="7" ry="11" transform="rotate(72 11 -4)" fill="#fff4ea" />
+                  <ellipse cx="7" cy="9" rx="7" ry="11" transform="rotate(144 7 9)" fill="#fff4ea" />
+                  <ellipse cx="-7" cy="9" rx="7" ry="11" transform="rotate(216 -7 9)" fill="#fff4ea" />
+                  <ellipse cx="-11" cy="-4" rx="7" ry="11" transform="rotate(288 -11 -4)" fill="#fff4ea" />
+                  <circle cx="0" cy="0" r="4.5" fill="#f3be61" />
+                </g>
+                <g opacity="0.45" transform="translate(152 80) scale(0.45) rotate(8)">
+                  <ellipse cx="0" cy="-12" rx="7" ry="11" fill="#fff4ea" />
+                  <ellipse cx="11" cy="-4" rx="7" ry="11" transform="rotate(72 11 -4)" fill="#fff4ea" />
+                  <ellipse cx="7" cy="9" rx="7" ry="11" transform="rotate(144 7 9)" fill="#fff4ea" />
+                  <ellipse cx="-7" cy="9" rx="7" ry="11" transform="rotate(216 -7 9)" fill="#fff4ea" />
+                  <ellipse cx="-11" cy="-4" rx="7" ry="11" transform="rotate(288 -11 -4)" fill="#fff4ea" />
+                  <circle cx="0" cy="0" r="4.5" fill="#f3be61" />
+                </g>
+                <!-- Specular gloss -->
+                <ellipse cx="74" cy="70" rx="18" ry="34" transform="rotate(24 74 70)" fill="url(#b2-gloss)" />
+                <circle cx="58" cy="108" r="6" fill="#ffffff" opacity="0.6" />
+                <!-- Knot -->
+                <path d="M103 211 L117 211 L113 221 Q110 225 107 221 Z" fill="#b14a4f" />
+                <path d="M104 212 Q110 215 116 212" stroke="#6f9468" stroke-width="2.6" stroke-linecap="round" />
+              </svg>
+            </button>
+
+            <svg class="ribbon-string" id="ribbon-string-2" viewBox="0 0 80 120" fill="none" aria-hidden="true">
+              <path d="M40 0 C26 30 56 54 38 82 C28 98 36 110 40 120" stroke="#5c8256" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M40 0 C26 30 56 54 38 82 C28 98 36 110 40 120" stroke="#a6c49f" stroke-width="1" stroke-linecap="round" opacity="0.85" />
+            </svg>
+
+            <div class="gift-box gift-box--floral" id="gift-box-2" role="button" tabindex="0" aria-label="Floral gift box tied to balloon">
+              <div class="gift-inner-glow gift-inner-glow--spring" aria-hidden="true"></div>
+              <div class="gift-lid" id="gift-lid-2">
+                <div class="gift-bow gift-bow--rose" aria-hidden="true">
+                  <span class="bow-loop bow-loop--left"></span>
+                  <span class="bow-loop bow-loop--right"></span>
+                  <span class="bow-tail bow-tail--left"></span>
+                  <span class="bow-tail bow-tail--right"></span>
+                  <span class="bow-knot"></span>
+                </div>
+                <div class="lid-band-h"></div>
+                <div class="lid-band-v"></div>
+              </div>
+              <div class="gift-body">
+                <div class="body-band-v"></div>
+                <div class="gift-tag gift-tag--floral">
+                  <span>In Bloom</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="tap-hint" id="tap-hint-2">
+          <span class="tap-hint__spark" aria-hidden="true">✿</span>
+          Pop this balloon to step into the garden
+          <span class="tap-hint__spark" aria-hidden="true">✿</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 4: Moonlit Rose Garden, Flower Heart & Portraits
+         ================================================================ -->
+    <section id="scene-garden" class="scene scene--garden" aria-label="Flower Garden and Butterfly Portraits" aria-hidden="true">
+      <canvas id="garden-canvas" class="garden-canvas"></canvas>
+
+      <!-- Subtle top-left contextual whisper -->
+      <div class="garden-caption" id="garden-caption" aria-live="polite">
+        <span class="garden-caption__index" id="caption-index"></span>
+        <span class="garden-caption__title" id="caption-title"></span>
+        <span class="garden-caption__sub" id="caption-sub"></span>
+      </div>
+
+      <p class="heart-line" id="heart-line" aria-live="polite">Happy New Year, Sejal</p>
+
+      <!-- Garden Phase CTA (appears softly in meadow view so she can also trigger ascent right away) -->
+      <button id="fly-up-btn" class="fly-up-pill" type="button">
+        <span>Watch them rise into the sky</span>
+        <span aria-hidden="true">↑</span>
+      </button>
+
+      <!-- Portrait Phase Minimal Bottom Dock -->
+      <nav class="garden-dock" id="garden-dock" aria-label="Portrait gallery controls">
+        <button id="prev-portrait-btn" class="dock-btn" type="button" aria-label="Previous portrait" title="Previous">‹</button>
+
+        <div class="dock-dots" id="dock-dots" role="tablist" aria-label="Flower heart, portraits and video">
+          <button class="dock-dot dock-dot--heart is-active" data-index="-1" type="button" role="tab" aria-selected="true" aria-label="Flower heart">
+            <svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 15.5 1 11.6 1 7A5.8 5.8 0 0 1 12 4.4 5.8 5.8 0 0 1 23 7c0 4.600-4 8.500-11 14Z" /></svg>
+          </button>
+          <button class="dock-dot" data-index="0" type="button" role="tab" aria-selected="false" aria-label="Portrait 1"></button>
+          <button class="dock-dot" data-index="1" type="button" role="tab" aria-selected="false" aria-label="Portrait 2"></button>
+          <button class="dock-dot" data-index="2" type="button" role="tab" aria-selected="false" aria-label="Portrait 3"></button>
+          <button class="dock-dot" data-index="3" type="button" role="tab" aria-selected="false" aria-label="Portrait 4"></button>
+          <button class="dock-dot dock-dot--video" data-index="4" type="button" role="tab" aria-selected="false" aria-label="Year recap video">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
+          </button>
+        </div>
+
+        <button id="next-portrait-btn" class="dock-btn" type="button" aria-label="Next portrait" title="Next">›</button>
+
+        <span class="dock-sep" aria-hidden="true"></span>
+
+        <div class="dock-actions">
+        <button id="toggle-auto-btn" class="dock-text-btn" type="button" aria-pressed="true" title="Pause or resume slideshow">Pause</button>
+        <button id="toggle-style-btn" class="dock-text-btn" type="button" aria-pressed="true" title="Toggle soft portrait glow under the flowers">Soft Glow</button>
+        <button id="replay-garden-btn" class="dock-text-btn" type="button" title="Return to the garden">Garden</button>
+        <button id="back-letter-btn" class="dock-text-btn" type="button" title="Read the letter again">Letter</button>
+        </div>
+      </nav>
+    </section>
+
+    <!-- ================================================================
+         SCENE 5: Year recap video
+         ================================================================ -->
+    <section id="scene-video" class="scene scene--finale" aria-label="Year recap video" aria-hidden="true">
+      <div class="finale-inner">
+        <header class="intro-header">
+          <p class="eyebrow-script">Before the last gift</p>
+          <h2 class="display-title display-title--small">Your 2026, one more time</h2>
+        </header>
+
+        <div class="recap-frame" id="recap-frame">
+          <video id="recap-video" src="assets/year-recap.mp4" poster="assets/year-recap-poster.jpg" width="1280" height="716" preload="metadata" playsinline controls></video>
+          <button id="recap-play" class="recap-play" type="button" aria-label="Play the video">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.200v13.600L19 12z" /></svg>
+          </button>
+        </div>
+
+        <div class="finale-actions">
+          <a id="recap-download" class="ghost-btn" href="assets/year-recap.mp4" download="Sejal-2026-recap.mp4">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.500-4.500M12 15l-4.500-4.500M5 19.500h14" /></svg>
+            Download video
+          </a>
+          <button id="to-bouquet-btn" class="cta-btn" type="button">One last gift</button>
+        </div>
+        <p class="recap-note" id="recap-note" role="status"></p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 6: The bouquet
+         ================================================================ -->
+    <section id="scene-bouquet" class="scene scene--finale" aria-label="A bouquet for Sejal" aria-hidden="true">
+      <div class="finale-inner finale-inner--bouquet">
+        <h2 class="display-title display-title--small bouquet-title">These are for you, Sejal</h2>
+
+        <div class="bouquet-stage" id="bouquet-stage">
+          <div class="bouquet-glow" aria-hidden="true"></div>
+          <div class="bouquet-slide">
+            <div class="bouquet-sway">
+              <div class="bouquet-tilt" id="bouquet-tilt">
+                <img src="assets/bouquet.webp" width="1576" height="1392" alt="A hand-tied bouquet of fifteen kinds of rose in blush paper with a crimson satin bow" draggable="false" />
+                <span class="bouquet-shine" aria-hidden="true"></span>
+                <span class="bouquet-tag" id="bouquet-tag" role="status"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="bouquet-hint" id="bouquet-hint">Tap a rose to see its name</p>
+        <nav class="finale-links" aria-label="Look again">
+          <button id="again-video-btn" class="dock-text-btn" type="button">Video</button>
+          <button id="again-photos-btn" class="dock-text-btn" type="button">Photos</button>
+          <button id="again-garden-btn" class="dock-text-btn" type="button">Garden</button>
+          <button id="again-letter-btn" class="dock-text-btn" type="button">Letter</button>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <!-- Scripts -->
+  <script src="js/portrait-data.js"></script>
+  <script src="js/flora.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/balloons.js"></script>
+  <script src="js/garden.js"></script>
+  <script src="js/bouquet-data.js"></script>
+  <script src="js/finale.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
